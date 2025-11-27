@@ -2,9 +2,20 @@ import React, { useState } from "react";
 import Papa from "papaparse";
 
 const UploadAndProcessCSV = () => {
+    const [error, setError] = useState("");
+
     const handleFileUpload = (e) => {
         const file = e.target.files[0];
-        if (!file) return;
+        if (!file) {
+            setError("Please upload a CSV file.");
+            return;
+        }
+        // Check file type (must be CSV)
+        if (file.type !== "text/csv") {
+            setError("Only CSV files are allowed.");
+            return;
+        }
+        setError(""); // clear error
 
         Papa.parse(file, {
             header: true,
@@ -72,6 +83,7 @@ const UploadAndProcessCSV = () => {
             <h2>Upload & Process CSV in React</h2>
 
             <input type="file" accept=".csv" onChange={handleFileUpload} />
+            {error && <p style={{ color: "red" }}>{error}</p>}
         </div>
     );
 };
